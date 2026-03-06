@@ -40,6 +40,10 @@ app = FastAPI(
 def health():
     return {"status": "ok"}
 
+@app.get("/health2", summary="Health2 check")
+def health2():
+    return {"status": "ok"}
+
 
 @app.post("/chat", response_model=ChatResponse, summary="Chat with the RAG engine")
 def chat(req: ChatRequest):
